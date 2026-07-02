@@ -1,6 +1,8 @@
 package com.bindu.expensetracker.controller;
 
 
+import com.bindu.expensetracker.dto.LoginRequest;
+import com.bindu.expensetracker.dto.LoginResponse;
 import com.bindu.expensetracker.dto.RegisterRequest;
 import com.bindu.expensetracker.entity.User;
 import com.bindu.expensetracker.service.UserService;
@@ -21,5 +23,13 @@ public class AuthController {
     public ResponseEntity<String> registerUser(@Valid @RequestBody RegisterRequest request){
         User user = userService.registerUser(request);
         return  new ResponseEntity<>("User registered Successfully", HttpStatus.CREATED);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> loginUser(@Valid @RequestBody LoginRequest request) {
+
+        LoginResponse response = userService.loginUser(request);
+
+        return ResponseEntity.ok(response);
     }
 }
