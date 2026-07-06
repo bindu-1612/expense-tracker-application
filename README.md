@@ -1,148 +1,218 @@
-# 💰 Expense Tracker - Full Stack Application
+# 💰 Expense Tracker - Secure Full Stack Expense Management System
 
-A production-style **Full Stack Expense Tracker** application built using **Spring Boot**, **React**, **PostgreSQL**, and **REST APIs**. This application enables users to securely manage their daily expenses, categorize transactions, monitor spending habits, and visualize financial insights through an interactive dashboard.
+A production-style **Expense Tracker** built using **Spring Boot, Spring Security, JWT Authentication, PostgreSQL, and REST APIs**. The application enables users to securely manage personal expenses, monitor spending habits, and analyze financial data through dashboard analytics.
 
-The project follows **industry-standard layered architecture**, clean coding principles, and modern backend development practices, making it an excellent portfolio project for demonstrating full-stack development skills.
+This project follows **industry-standard layered architecture**, RESTful API design, secure authentication practices, and clean coding principles. It is designed as a portfolio project to demonstrate backend development skills expected in modern Java/Spring Boot applications.
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
-### ✅ Completed
+## 🔐 Authentication & Security
 - User Registration
-- Layered Architecture (Controller → Service → Repository)
-- RESTful API Development
-- PostgreSQL Integration
-- Spring Data JPA
-- Input Validation
-- Global Exception Handling
-- Spring Security Configuration
-- Lombok Integration
-
-### 🚧 In Progress
 - User Login
-- Password Encryption (BCrypt)
 - JWT Authentication
-- Expense CRUD Operations
-- Category Management
-- Dashboard & Monthly Reports
-- Search & Filter Expenses
-- Budget Tracking
-- Profile Management
+- Spring Security
+- BCrypt Password Encryption
+- Protected REST APIs
+- Stateless Authentication
+- Custom UserDetails & UserDetailsService
 
 ---
 
-## 🛠️ Tech Stack
+## 💳 Expense Management
+- Create Expense
+- Update Expense
+- Delete Expense
+- Get Expense by ID
+- Get All Expenses
+- User-specific Expense Management
+- Request Validation
 
-### Backend
-- Java 21/22
-- Spring Boot
+---
+
+## 📊 Dashboard Analytics
+- Dashboard Summary
+- Total Expenses
+- Total Transactions
+- Highest Expense
+- Average Expense
+- Category-wise Expense Summary
+
+---
+
+## ⚙️ Backend Features
+- Layered Architecture
+- RESTful API Design
 - Spring Data JPA
+- Hibernate ORM
+- PostgreSQL Integration
+- DTO Pattern
+- Global Exception Handling
+- Custom Exception Classes
+- API Response Wrapper
+- Logging (SLF4J)
+- Swagger / OpenAPI Documentation
+
+---
+
+# 🛠️ Tech Stack
+
+## Backend
+- Java 22
+- Spring Boot
 - Spring Security
+- JWT (JSON Web Token)
+- Spring Data JPA
 - Hibernate
 - PostgreSQL
 - Maven
 - Lombok
 
-### Frontend *(Coming Soon)*
+## Frontend *(Coming Soon)*
 - React.js
 - React Router
 - Axios
-- CSS
+- Material UI
+- Recharts
 
-### Tools
+## Tools
 - IntelliJ IDEA
-- VS Code
 - Postman
-- Git & GitHub
 - pgAdmin
+- Git & GitHub
 
 ---
 
-## 📂 Project Structure
+# 🏗️ Project Architecture
+
+```
+Client (Postman / React)
+        │
+        ▼
+Controllers
+        │
+        ▼
+Services
+        │
+        ▼
+Repositories
+        │
+        ▼
+PostgreSQL Database
+```
+
+Package Structure
 
 ```
 expense-tracker-backend
 │
+├── config
 ├── controller
+├── dto
+├── entity
+├── exception
+├── jwt
+├── repository
+├── security
 ├── service
 │   └── impl
-├── repository
-├── entity
-├── dto
-├── exception
-├── config
 ├── resources
 └── ExpenseTrackerBackendApplication
 ```
 
 ---
 
-## 🗄️ Database Schema
+# 🗄️ Database Design
 
-### Users
+## User
 
-| Column | Type |
-|----------|---------|
+| Field | Type |
+|---------|---------|
 | id | Long |
 | name | String |
 | email | String |
 | password | String |
-| created_at | Timestamp |
 
 ---
 
-### Expenses
+## Expense
 
-| Column | Type |
-|----------|---------|
+| Field | Type |
+|---------|---------|
 | id | Long |
 | title | String |
-| amount | Decimal |
+| amount | BigDecimal |
 | category | String |
-| expense_date | Date |
+| expenseDate | LocalDate |
 | description | String |
-| user_id | Foreign Key |
+| user | Many-to-One |
 
 ---
 
-## 📡 REST APIs
+# 📡 REST APIs
 
-### Authentication
+## Authentication
 
 | Method | Endpoint | Description |
-|----------|----------------------|------------------------|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Login *(Coming Soon)* |
+|---------|---------------------|-------------------------|
+| POST | `/api/auth/register` | Register User |
+| POST | `/api/auth/login` | Login & Generate JWT |
 
-### Expenses *(Coming Soon)*
+---
+
+## Expenses
 
 | Method | Endpoint |
-|----------|--------------------|
-| GET | `/api/expenses` |
+|---------|-----------------------------|
 | POST | `/api/expenses` |
+| GET | `/api/expenses/{id}` |
+| GET | `/api/expenses/user/{userId}` |
 | PUT | `/api/expenses/{id}` |
 | DELETE | `/api/expenses/{id}` |
 
 ---
 
-## ▶️ Running the Project
+## Dashboard
 
-### Clone the Repository
+| Method | Endpoint |
+|---------|-----------------------------------|
+| GET | `/api/dashboard/summary` |
+| GET | `/api/dashboard/category-summary` |
+
+---
+
+# 🔐 Authentication
+
+All protected APIs require a JWT token.
+
+Example Header:
+
+```http
+Authorization: Bearer <JWT_TOKEN>
+```
+
+The token is generated after successful login and must be included in subsequent requests.
+
+---
+
+# ▶️ Running the Project
+
+## Clone Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/expense-tracker-backend.git
 ```
 
-### Configure PostgreSQL
+## Configure PostgreSQL
 
-Create a PostgreSQL database:
+Create a database named:
 
 ```
 expense_tracker_db
 ```
 
-Update `application.properties`:
+Update:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/expense_tracker_db
@@ -152,7 +222,7 @@ spring.datasource.password=YOUR_PASSWORD
 
 ---
 
-### Run the Application
+## Run Application
 
 Run:
 
@@ -160,80 +230,100 @@ Run:
 ExpenseTrackerBackendApplication.java
 ```
 
-Application runs on:
+Application:
 
 ```
 http://localhost:8081
 ```
 
+Swagger:
+
+```
+http://localhost:8081/swagger-ui/index.html
+```
+
 ---
 
-## 🧪 API Testing
-
-Use **Postman** to test the APIs.
-
-Example:
-
-```
-POST /api/auth/register
-```
-
-Request Body:
+# 📋 Example Login Response
 
 ```json
 {
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "token": "<JWT_TOKEN>",
+    "userId": 1,
     "name": "John Doe",
-    "email": "john@example.com",
-    "password": "Password123"
+    "email": "john@example.com"
+  }
 }
 ```
 
 ---
 
-## 📈 Future Enhancements
+# 🌟 Highlights
 
-- JWT Authentication
-- BCrypt Password Encryption
-- Role-Based Authorization
-- Expense Analytics Dashboard
-- Charts & Graphs
-- Budget Management
-- Export Reports (CSV/PDF)
-- Docker Support
-- Unit Testing
-- Swagger API Documentation
-- CI/CD Pipeline
-- Cloud Deployment
+- Secure JWT Authentication
+- Stateless REST APIs
+- Spring Security Integration
+- Dashboard Analytics
+- Clean Layered Architecture
+- DTO Pattern
+- Exception Handling
+- Input Validation
+- PostgreSQL Persistence
+- Production-style Project Structure
 
 ---
 
-## 📚 Learning Outcomes
+# 🚀 Future Enhancements
+
+- Monthly Expense Summary
+- Expense Search & Filtering
+- Pagination & Sorting
+- Budget Management
+- Charts & Graphs
+- Export Reports (CSV/PDF)
+- Docker Support
+- Unit & Integration Testing
+- CI/CD Pipeline
+- Cloud Deployment (AWS / Render)
+
+---
+
+# 📚 Learning Outcomes
 
 This project demonstrates practical experience with:
 
+- Java 22
 - Spring Boot
-- REST API Development
-- Layered Architecture
-- Dependency Injection
-- Spring Data JPA
-- Hibernate ORM
-- PostgreSQL
-- Exception Handling
-- Request Validation
 - Spring Security
-- Git Version Control
-- Backend Best Practices
+- JWT Authentication
+- BCrypt Password Encoding
+- REST API Development
+- Hibernate ORM
+- Spring Data JPA
+- PostgreSQL
+- DTO Pattern
+- Exception Handling
+- Dependency Injection
+- Validation
+- Logging
+- Swagger/OpenAPI
+- Layered Architecture
+- Git & GitHub
 
 ---
 
-## 👨‍💻 Author
+# 👩‍💻 Author
 
 **Bindu Bhargavi Palam**
 
 Master's in Computer Science | Full Stack Java Developer
 
-LinkedIn: https://www.linkedin.com/in/palam-bindu-bhargavi-68503b229/
+LinkedIn:
+https://www.linkedin.com/in/palam-bindu-bhargavi-68503b229/
 
 ---
 
-⭐ If you found this project helpful, consider giving it a star!
+⭐ If you found this project helpful, consider giving it a ⭐ on GitHub!
