@@ -1,8 +1,6 @@
 package com.bindu.expensetracker.dto;
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -15,17 +13,18 @@ public class ExpenseRequest {
     private String title;
 
     @NotNull(message = "Amount is required")
-    @DecimalMin(value = "0.01", message = "Amount must be greater than 0")
+    @Positive(message="Amount must be greater than zero")
     private BigDecimal amount;
 
-    @NotBlank(message = "Category is required")
+    @NotBlank
+    @Size(max=50)
     private String category;
 
     @NotNull(message = "Expense date is required")
     private LocalDate expenseDate;
 
+    @Size(max=255)
     private String description;
 
-    @NotNull(message = "User ID is required")
-    private Long userId;
+
 }
